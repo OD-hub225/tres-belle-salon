@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<!--
+  © 2026 CLICK Digital Agency. All rights reserved.
+  Concept website: design, code and the text written by CLICK may not be copied, modified or reused
+  without written permission from CLICK. Business names, logos, photos and prices belong to their owners.
+-->
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 CLICK Digital Agency. All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">صالون وسبا تريز بيل النسائي في سار | الأسعار والحجز</title>
+  <meta name="description" content="أظافر وشعر وحمام مغربي ومساج في سار، البحرين. قائمة الأسعار كاملة بالدينار، والحجز من الموقع." data-i18n-attr="content:meta.description">
+  <!-- Concept preview: kept out of Google until the client approves. At launch: "index, follow" and remove the concept notice. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1C3B2D">
+  <link rel="canonical" href="https://od-hub225.github.io/tres-belle-salon/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="صالون وسبا تريز بيل النسائي في سار | الأسعار والحجز" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="أظافر وشعر وحمام مغربي ومساج في سار، البحرين. قائمة الأسعار كاملة بالدينار، والحجز من الموقع." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/tres-belle-salon/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500;600&family=Markazi+Text:wght@500;600&family=Readex+Pro:wght@300;400;500;600&display=swap">
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BeautySalon", "name": "Très Belle Ladies Salon & Spa", "alternateName": "صالون وسبا تريز بيل النسائي",
+    "url": "https://od-hub225.github.io/tres-belle-salon/", "image": "https://od-hub225.github.io/tres-belle-salon/assets/img/og.jpg", "telephone": "+97317141112", "currenciesAccepted": "BHD",
+    "address": { "@type": "PostalAddress", "streetAddress": "Building 1946G, Road 2730, Block 527", "addressLocality": "Saar", "addressCountry": "BH" }, "sameAs": ["https://www.instagram.com/tresbellebh/"] }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- BASE (keep) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }   /* without this, display rules beat the hidden attribute (the concept notice's dismiss silently failed) */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Arabic needs room: taller lines, no tracking, no fake italics, no uppercase tricks. */
+    :lang(ar) { letter-spacing: 0 !important; font-style: normal; }
+    :lang(ar) body { line-height: 1.75; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.3; }
+
+    /* Use logical properties everywhere (margin-inline-start, padding-inline, inset-inline-end, text-align: start)
+       so the layout mirrors itself in RTL. Flip arrows that point "forward": */
+    [dir="rtl"] .icon-forward { transform: scaleX(-1); }
+
+    /* Motion: use these curves, never ease-in or "transition: all". Put hover movement inside
+       @media (hover: hover) and (pointer: fine). Durations: references/design-skills.md. */
+    :root { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
+    /* Press feedback. A design rule that sets its own transition on a button must include "scale 160ms var(--ease-out)". */
+    @media (prefers-reduced-motion: no-preference) {
+      button, .btn, [data-book] { transition: scale 160ms var(--ease-out); }
+      button:not(:disabled):active, .btn:active, [data-book]:active { scale: .97; }
+    }
+
+    /* Safe reveal: content is visible unless JS is running AND the user allows motion.
+       Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+      .reveal { transition: opacity .7s ease, transform .7s var(--ease-out); }
+    }
+
+    /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
+    .concept-note { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 110px); padding: 8px 10px 8px 14px; border-radius: 999px; font: 500 12px/1.4 system-ui, sans-serif;
+      background: rgba(20,20,20,.86); color: #fff; backdrop-filter: blur(6px); }
+    .concept-note a { color: inherit; text-underline-offset: 2px; }
+    .concept-note button { border: 0; background: transparent; color: inherit; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+
+    /* Booking: treatment, clinic, day and time, details; finished on the site */
+    .bk { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; }
+    .bk-scrim { position: absolute; inset: 0; background: var(--scrim); }
+    .bk-panel { position: relative; width: 100%; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.2); }
+    @media (min-width: 760px) { .bk { place-items: center; } .bk-panel { width: min(640px, 92vw); max-height: 88vh; border-radius: var(--r-lg); } }
+    .bk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 6px; }
+    .bk-head h2 { font-size: 30px; line-height: 1.15; }
+    html[lang="ar"] .bk-head h2 { font-size: 23px; line-height: 1.5; }
+    .bk-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .bk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 20px 10px; }
+    .bk-step { width: 100%; min-height: 44px; padding: 8px 0 0; border: 0; border-block-start: 3px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; line-height: 1.3; text-align: start; cursor: pointer; }
+    .bk-step.is-done { border-color: var(--soft); color: var(--ink); }
+    .bk-step[aria-current="step"] { border-color: var(--act); color: var(--ink); font-weight: 600; }
+    .bk-step:disabled { cursor: default; }
+    .bk-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; display: grid; gap: 20px; align-content: start; }
+    .bk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+    .bk-q { font-size: 19px; font-weight: 600; line-height: 1.4; }
+    .bk-q:focus { outline: none; }
+    .bk-gh { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .bk-group { display: grid; gap: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; display: inline-flex; }
+    .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .opt > span { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.3; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .opt input:hover + span { border-color: var(--act); }
+    .opt input:checked + span { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .opt input[type="checkbox"]:checked + span::before { content: "✓"; font-weight: 700; }
+    .bk-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+    .bk-add { min-height: 44px; padding: 0; border: 0; background: none; color: var(--act); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .opts.col { display: grid; gap: 10px; }
+    .opt-card { display: block; }
+    .opt-card > span { display: grid; gap: 2px; width: 100%; padding: 14px 18px; border-radius: var(--r-sm); }
+    .opt-card small { font-size: 14px; opacity: .85; }
+    .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 520px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    .day { display: block; }
+    .day > span { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 72px; padding: 6px 2px; border-radius: var(--r-sm); text-align: center; line-height: 1.25; }
+    .day b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day small { font-size: 12.5px; }
+    .bk-field { display: grid; gap: 8px; }
+    .bk-field label:not(.bk-q) { font-size: 15px; font-weight: 600; }
+    .bk-field input, .bk-field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: 16px; line-height: 1.5; }
+    .bk-field textarea { resize: vertical; min-height: 84px; }
+    .bk-field input:focus, .bk-field textarea:focus { outline: 2px solid var(--act); outline-offset: 1px; border-color: var(--act); }
+    .bk-sum { display: grid; gap: 6px; }
+    .bk-sum dl { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding-inline: 16px; }
+    .bk-sum dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding-block: 8px; border-block-end: 1px solid var(--line); }
+    .bk-sum dl > div:last-child { border-block-end: 0; }
+    .bk-sum dt { font-size: 13.5px; color: var(--muted); }
+    .bk-sum dd { margin: 0; font-weight: 600; line-height: 1.45; grid-column: 1; }
+    .bk-edit { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--act); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .bk-done { display: grid; gap: 10px; padding-block: 12px; }
+    .bk-err { margin: 0; padding-inline: 20px; color: var(--error); font-size: 15px; font-weight: 500; }
+    .bk-err:empty { display: none; }
+    .bk-foot { display: flex; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); }
+    .bk-foot .btn { flex: 1; }
+    .bk-foot [data-bk-back], .bk-foot [data-bk-done] { flex: 0 1 auto; }
+    ::selection { background: var(--act); color: var(--on-act); } .price, .day b, .opt { font-variant-numeric: tabular-nums; } .txt, .bk-chosen > span, .answer { min-width: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .opt > span { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, scale 160ms var(--ease-out); } .opt:active > span { scale: .97; }
+      .bk-panel { transition: translate 380ms var(--ease-drawer); } .bk-scrim, .menu { transition: opacity 240ms var(--ease-out); } .answer > * { transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out); }
+      @starting-style { .bk-panel { translate: 0 60px; } .bk-scrim, .menu { opacity: 0; } .answer > * { opacity: 0; translate: 0 8px; } }
+    }
+    .bk-head h2 { font-size: 26px; } html[lang="ar"] .bk-head h2 { font-size: 21px; }
+    .cal { display: grid; gap: 8px; } .cal-top { display: flex; align-items: center; justify-content: space-between; } .cal-top button:disabled { opacity: .35; cursor: default; }
+    .cal-wk, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; } .cal-wk small { font-size: 12px; color: var(--muted); }
+    .cell { display: block; } .cell > span { width: 100%; justify-content: center; padding: 0; border-radius: var(--r-sm); } .cell b { font-weight: 500; } .cell input:disabled { cursor: default; } .cell input:disabled + span { border-color: transparent !important; background: none; color: var(--muted); opacity: .5; }
+    .bk-ref { font-weight: 700; } .bk-acts { display: flex; flex-wrap: wrap; gap: 4px 22px; } .bk-line { display: block; } .bk-line small { font-weight: 400; color: var(--muted); font-size: 14px; } .bk-total { margin-block-start: 6px; } .bk-card { display: grid; gap: 6px; } .bk-card + .bk-card { margin-block-start: 18px; } .bk-demo { padding: 12px 16px; border-radius: var(--r-sm); background: var(--tint); } .opt small { font-size: 14px; } [aria-invalid] { border-color: var(--error) !important; }
+    .hint { color: var(--muted); font-size: 15px; line-height: 1.7; } #bk-phone { direction: ltr; } html[dir="rtl"] #bk-phone { text-align: right; }
+    h1, h2, h3, p, ol, ul, dl, blockquote, figure { margin: 0; padding: 0; } ol, ul { list-style: none; }
+
+    /* ---------- DESIGN: the salon's own green faceted wall, its white sign, and the bougainvillea beside it ---------- */
+    :root { --paper: #F0F2EE; --card: #FBFCFA; --ink: #16261E; --muted: #4E6157; --line: #CBD5CD; --act: #1C3B2D; --act-d: #12291F; --on-act: #F7F5EE; --soft: #8FA698; --tint: #E0E7E0; --petal: #A81E58; --error: #A81E32;
+      --scrim: rgba(14,30,22,.55); --r-sm: 6px; --r-lg: 10px; --r-pill: 6px; --gut: 22px; --gap: 92px; --disp: 'Bodoni Moda', serif; --text: 'Instrument Sans', sans-serif; }
+    html[lang="ar"] { --disp: 'Markazi Text', serif; --text: 'Readex Pro', sans-serif; }
+    html[lang="ar"] [lang="en"] { font-family: 'Instrument Sans', sans-serif; }
+    body { font-family: var(--text); font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--paper); } html[lang="ar"] body { font-size: 16px; line-height: 1.85; }
+    h1, h2 { font-family: var(--disp); font-weight: 400; } html[lang="ar"] :is(h1, h2) { font-weight: 600; }
+    h1 { font-size: clamp(2.5rem, 4.4vw + 1rem, 4.7rem); line-height: 1.08; } html[lang="ar"] h1 { font-size: clamp(2.7rem, 4.6vw + 1rem, 5rem); line-height: 1.25; }
+    h2 { font-size: clamp(1.9rem, 2vw + 1.2rem, 3rem); line-height: 1.15; } html[lang="ar"] h2 { font-size: clamp(2.1rem, 2vw + 1.3rem, 3.3rem); line-height: 1.3; }
+    .bk-head h2 { font-size: 26px; } html[lang="ar"] .bk-head h2 { font-size: 28px; }
+    .wrap { width: min(1200px, 100% - 2 * var(--gut)); margin-inline: auto; } .sec { padding-block-start: var(--gap); }
+    .lead { color: var(--muted); max-width: 56ch; margin-block-start: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 26px; border-radius: var(--r-pill); border: 1px solid transparent; font-weight: 600; font-size: 16px; line-height: 1.35; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out); }
+    .btn-primary { background: var(--act); color: var(--on-act); } .btn-ghost { background: transparent; border-color: var(--soft); } .on-wall .btn-primary { background: #F7F5EE; color: #16261E; }
+    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font-weight: 600; text-underline-offset: 6px; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
+    @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--act-d); } .on-wall .btn-primary:hover { background: #fff; } .btn-ghost:hover { border-color: var(--act); } .link:hover { text-decoration-thickness: 2px; } }
+
+    .on-wall { background: #1C3B2D url(assets/img/facets.svg) center / cover; color: #F7F5EE; }
+    .sign { font: 500 29px/1 'Bodoni Moda', serif !important; letter-spacing: .01em !important; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; direction: ltr; }
+    .site-header { position: sticky; top: 0; z-index: 40; background: #1C3B2D; color: #F7F5EE; }
+    .bar { display: flex; align-items: center; gap: 18px; min-height: 66px; }
+    .bar nav { display: none; gap: 30px; margin-inline-start: 30px; } .bar nav a, .lang { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15.5px; font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 12px; margin-inline-start: auto; } .tools .btn { display: none; min-height: 44px; padding: 6px 22px; font-size: 15px; background: #F7F5EE; color: #16261E; } .tools .link { font-size: 15px; }
+    .lang { border: 0; background: none; padding: 0 6px; min-width: 44px; justify-content: center; cursor: pointer; }
+    .burger { width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid rgba(247,245,238,.45); background: none; display: grid; place-items: center; cursor: pointer; }
+    .menu { position: fixed; inset: 0; z-index: 80; padding: 10px var(--gut) 32px; display: flex; flex-direction: column; gap: 4px; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; margin-block-end: 28px; } .menu > a { font-family: var(--disp); font-size: 34px; min-height: 64px; display: flex; align-items: center; text-decoration: none; } .menu .btn { margin-block-start: 22px; }
+
+    .hero { position: relative; overflow: clip; } .hero .wrap { padding-block: 34px 0; }
+    .hero p { margin-block-start: 14px; max-width: 44ch; color: #DCE5DD; } .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin-block-start: 22px; }
+    .hero figure { height: 350px; margin-block-start: 26px; -webkit-mask: linear-gradient(to bottom, transparent, #000 26%); mask: linear-gradient(to bottom, transparent, #000 26%); } .hero figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+
+    .tabs { display: flex; gap: 0 26px; margin-block-start: 20px; border-block-end: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); } .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: none; min-height: 48px; min-width: 44px; padding: 6px 0; border: 0; border-block-end: 3px solid transparent; background: none; color: var(--muted); font-weight: 500; font-size: 16.5px; cursor: pointer; } .tab[aria-selected="true"] { color: var(--ink); border-color: var(--petal); }
+    .visit { display: grid; gap: 28px; margin-block-start: 10px; }
+    .svc { width: 100%; display: grid; grid-template-columns: 24px 1fr auto; gap: 0 14px; align-items: center; min-height: 58px; padding: 10px 0; border: 0; border-block-end: 1px solid var(--line); background: none; text-align: start; cursor: pointer; }
+    /* The tick is a petal from the bougainvillea by the door */
+    .petal { width: 22px; height: 22px; border: 1.5px solid var(--soft); border-radius: 50% 50% 50% 0; rotate: -45deg; transition: background-color 160ms ease, border-color 160ms ease; } .svc[aria-pressed="true"] .petal { background: var(--petal); border-color: var(--petal); }
+    .svc b { display: block; font-weight: 500; line-height: 1.5; } .svc small { display: block; font-size: 14px; line-height: 1.6; color: var(--muted); } .svc .price { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; } .svc .txt { min-width: 0; } .svc .price small { display: inline; font-weight: 400; }
+    .slip { padding: 26px 24px; border-radius: var(--r-lg); } .slip .sign { font-size: 34px !important; min-height: 0; } .slip .hint { color: #DCE5DD; margin-block: 14px 18px; }
+    .slip ul { margin-block: 14px; } .slip li, .slip .sum { display: flex; justify-content: space-between; gap: 14px; line-height: 1.55; padding-block: 4px; font-size: 15px; } .slip li span:last-child, .slip .sum b { white-space: nowrap; } .slip .sum { border-block-start: 1px solid rgba(247,245,238,.35); padding-block-start: 12px; } .slip .sum b { font-weight: 600; font-size: 21px; } .slip .time { font-size: 14.5px; color: #DCE5DD; margin-block-end: 16px; } .slip .btn { width: 100%; }
+
+    .works { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 26px; } .works img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-sm); } .works figure:first-child { grid-column: 1 / -1; aspect-ratio: 1 / 1; } .works figure:not(:first-child) { aspect-ratio: 4 / 5; }
+    .works + p { margin-block-start: 10px; }
+
+    .find { display: grid; gap: 48px; } .find dl { margin-block-start: 18px; } .find dl > div { padding-block: 12px; border-block-end: 1px solid var(--line); } .find dt { font-size: 14.5px; color: var(--muted); } .find dd { margin: 0; font-weight: 500; line-height: 1.6; }
+    .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-block-start: 18px; }
+    .said { display: grid; gap: 34px; align-content: center; } .said p { font: 400 clamp(1.5rem, 1.2vw + 1.1rem, 2rem)/1.35 'Bodoni Moda', serif; } .said p[lang="ar"] { font: 500 clamp(1.8rem, 1.4vw + 1.3rem, 2.4rem)/1.6 'Markazi Text', serif; } .said footer { color: var(--muted); font-size: 15px; margin-block-start: 6px; }
+    [dir="ltr"] .said p[lang="ar"] { text-align: left; } [dir="rtl"] .said p[lang="en"] { text-align: right; }
+    .foot { margin-block-start: var(--gap); padding-block: 26px 150px; border-block-start: 1px solid var(--line); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; } .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot small { color: var(--muted); font-size: 14px; }
+    .phonebar { position: fixed; z-index: 50; inset-inline: 0; inset-block-end: 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-block-start: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-drawer), visibility 300ms; }
+    .phonebar.on { transform: none; visibility: visible; } .phonebar .btn { width: 100%; }
+    .concept-note { font-family: var(--text); max-width: calc(100vw - 32px); background: #0F2119; backdrop-filter: none; border-radius: var(--r-sm); } .bar-on .concept-note { inset-block-end: 90px; } .concept-note button { width: 32px; height: 32px; }
+
+    @media (min-width: 900px) {
+      :root { --gut: 40px; --gap: 124px; } .bar { min-height: 80px; } .sign { font-size: 36px !important; } .bar nav { display: flex; } .tools .btn { display: inline-flex; } .burger, .phonebar { display: none; }
+      .hero .wrap { min-height: min(680px, 82vh); display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 0; } .hero-copy { padding-block: 60px; position: relative; z-index: 1; }
+      .hero figure { position: absolute; inset-block: 0; inset-inline-end: 0; width: 52%; height: 100%; margin: 0; -webkit-mask: linear-gradient(to left, transparent, #000 34%); mask: linear-gradient(to left, transparent, #000 34%); } .hero figure img { object-position: 50% 70%; }
+      [dir="ltr"] .hero figure { -webkit-mask: linear-gradient(to right, transparent, #000 34%); mask: linear-gradient(to right, transparent, #000 34%); }
+      .tabs { margin-inline: 0; padding-inline: 0; gap: 0 34px; } .visit { grid-template-columns: 1fr 340px; gap: 64px; align-items: start; } [role="tabpanel"] { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; } .slip { position: sticky; top: 104px; margin-block-start: 20px; } .slip ul { max-height: 34vh; overflow-y: auto; }
+      .works { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 14px; } .works figure, .works figure:first-child, .works figure:not(:first-child) { aspect-ratio: auto; } .works figure:first-child { grid-column: auto; grid-row: 1 / -1; }
+      .find { grid-template-columns: 1fr 1fr; gap: 90px; } .foot { padding-block-end: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="sign" href="#main" lang="en">très belle</a>
+      <nav data-i18n-attr="aria-label:a11y.nav" aria-label="أقسام الصفحة"><a href="#visit" data-i18n="nav.visit"></a><a href="#works" data-i18n="nav.works"></a><a href="#find" data-i18n="nav.find"></a></nav>
+      <div class="tools">
+        <button type="button" class="link" data-mybk hidden data-i18n="mine.open"></button>
+        <button type="button" class="lang" data-lang-toggle>English</button>
+        <button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button>
+        <button type="button" class="burger" data-menu-open aria-controls="menu" aria-expanded="false" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="menu on-wall" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة" hidden>
+    <div class="menu-top"><span class="sign" lang="en">très belle</span><button type="button" class="burger" data-menu-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="#visit" data-i18n="nav.visit"></a><a href="#works" data-i18n="nav.works"></a><a href="#find" data-i18n="nav.find"></a>
+    <button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button>
+  </div>
+  <main id="main">
+    <section class="hero on-wall"><div class="wrap">
+      <div class="hero-copy"><h1 data-i18n="hero.h"></h1><p data-i18n="hero.p"></p>
+        <div class="cta"><button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button><a class="link" href="#visit" data-i18n="hero.link"></a></div></div>
+      </div><figure><img src="assets/img/wall.jpg" width="1100" height="1100" fetchpriority="high" data-i18n-attr="alt:hero.alt" alt=""></figure>
+    </section>
+    <section class="sec" id="visit"><div class="wrap">
+      <h2 data-i18n="visit.h"></h2><p class="lead" data-i18n="visit.p"></p>
+      <div class="tabs" role="tablist" id="tabs" data-i18n-attr="aria-label:visit.h" aria-label="الخدمات"></div>
+      <div class="visit"><div id="panels"></div><aside class="slip on-wall" id="slip" aria-live="polite"></aside></div>
+    </div></section>
+    <section class="sec" id="works"><div class="wrap">
+      <h2 data-i18n="works.h"></h2><p class="lead" data-i18n="works.p"></p>
+      <div class="works">
+        <figure><img src="assets/img/shelf.jpg" width="900" height="1102" loading="lazy" data-i18n-attr="alt:w.shelf" alt=""></figure>
+        <figure><img src="assets/img/french.jpg" width="900" height="1102" loading="lazy" data-i18n-attr="alt:w.french" alt=""></figure>
+        <figure><img src="assets/img/lilies.jpg" width="900" height="1102" loading="lazy" data-i18n-attr="alt:w.lilies" alt=""></figure>
+        <figure><img src="assets/img/bougain.jpg" width="900" height="900" loading="lazy" data-i18n-attr="alt:w.bougain" alt=""></figure>
+        <figure><img src="assets/img/natural.jpg" width="900" height="900" loading="lazy" data-i18n-attr="alt:w.natural" alt=""></figure>
+      </div>
+      <p><a class="link" href="https://www.instagram.com/tresbellebh/" target="_blank" rel="noopener" data-i18n="works.ig"></a></p>
+    </div></section>
+    <section class="sec" id="find"><div class="wrap find">
+      <div><h2 data-i18n="find.h"></h2>
+        <dl><div><dt data-i18n="find.addr"></dt><dd data-i18n="find.addrV"></dd></div><div><dt data-i18n="find.hrs"></dt><dd data-i18n="find.hrsV"></dd></div><div><dt data-i18n="find.has"></dt><dd data-i18n="find.hasV"></dd></div></dl>
+        <div class="acts"><a class="btn btn-ghost" href="https://maps.app.goo.gl/XWEdRX49dKFta9tN7" target="_blank" rel="noopener" data-i18n="find.map"></a><a class="link" href="tel:+97317141112"><bdi dir="ltr">1714 1112</bdi></a><a class="link" id="wa" href="https://wa.me/97366741112" target="_blank" rel="noopener" data-i18n="find.wa"></a></div></div>
+      <div class="said">
+        <blockquote><p lang="en" dir="ltr">“My first time getting a haircut by Lorna and mashallah she did my hair exactly the way I wanted.”</p><footer data-i18n="said.1"></footer></blockquote>
+        <blockquote><p lang="ar" dir="rtl">«استقبال جميل وخدمة ممتازة»</p><footer data-i18n="said.2"></footer></blockquote>
+      </div>
+    </div></section>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="https://www.instagram.com/tresbellebh/" target="_blank" rel="noopener" lang="en">Instagram</a><small>© <span data-year></span> <span lang="en">CLICK Digital Agency</span> · <span data-i18n="foot.rights"></span></small></div></footer>
+  <div class="phonebar" data-phonebar><button type="button" class="btn btn-primary" data-book id="barbtn"></button></div>
+
+  <div class="concept-note" data-concept-banner role="note"><span data-i18n="concept.note">نموذج تجريبي للمراجعة · ليس الموقع الرسمي</span><a href="https://od-hub225.github.io/click/" target="_blank" rel="noopener" data-i18n="concept.by">تصميم CLICK</a><button type="button" data-concept-dismiss data-i18n-attr="aria-label:concept.dismiss" aria-label="إخفاء">✕</button></div>
+
+  <div class="bk" id="booking" data-booking hidden>
+    <div class="bk-scrim" data-bk-close></div>
+    <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+      <div class="bk-head"><h2 id="bk-title" data-i18n="bk.title"></h2><button type="button" class="bk-x" data-bk-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <ol class="bk-steps" data-i18n-attr="aria-label:bk.steps" aria-label="الخطوات"></ol>
+      <div class="bk-body"></div>
+      <p class="bk-err" id="bk-err" role="alert"></p>
+      <div class="bk-foot">
+        <button type="button" class="btn btn-ghost" data-bk-back data-i18n="bk.back"></button>
+        <button type="button" class="btn btn-primary" data-bk-next data-i18n="bk.next"></button>
+        <button type="button" class="btn btn-primary" data-bk-final data-i18n="bk.send" hidden></button>
+        <button type="button" class="btn btn-primary" data-bk-close data-bk-done data-i18n="bk.finish" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      ar: {
+        'meta.title': 'صالون وسبا تريز بيل النسائي في سار | الأسعار والحجز', 'meta.description': 'أظافر وشعر وحمام مغربي ومساج في سار، البحرين. قائمة الأسعار كاملة بالدينار، والحجز من الموقع.',
+        'a11y.skip': 'الانتقال إلى المحتوى', 'a11y.nav': 'أقسام الصفحة', 'a11y.menu': 'القائمة', 'concept.note': 'نموذج تجريبي للمراجعة · ليس الموقع الرسمي', 'concept.by': 'تصميم CLICK', 'concept.dismiss': 'إخفاء', 'foot.rights': 'جميع الحقوق محفوظة',
+        'nav.visit': 'الخدمات والأسعار', 'nav.works': 'من أعمالنا', 'nav.find': 'العنوان والأوقات', 'cta.book': 'احجزي موعدًا', 'mine.open': 'حجوزاتي',
+        'hero.h': 'الأظافر والشعر والحمام المغربي في زيارة واحدة إلى سار', 'hero.p': 'تريز بيل صالون وسبا للسيدات في سار، يستقبلكِ من العاشرة صباحًا حتى التاسعة مساءً طوال الأسبوع ما عدا الأحد.', 'hero.link': 'اطّلعي على الأسعار', 'hero.alt': 'أظافر فرنسية حمراء بنقوش دقيقة أمام الجدار الأخضر الذي يحمل اسم الصالون',
+        'visit.h': 'رتّبي زيارتكِ', 'visit.p': 'اختاري ما تشائين من القائمة، وسيظهر لكِ مجموع السعر والمدة.', 'visit.empty': 'لم تختاري أي خدمة بعد. ابدئي بأي خدمة من القائمة.', 'visit.total': 'المجموع', 'visit.time': 'المدة التقريبية', 'visit.min': 'على الأقل', 'visit.book': 'احجزي هذه الزيارة', 'visit.from': 'يبدأ من',
+        'works.h': 'أظافر نُفّذت في الصالون', 'works.p': 'صور من حساب تريز بيل على إنستغرام.', 'works.ig': 'المزيد على إنستغرام',
+        'w.shelf': 'أظافر رمادية لامعة أمام رفوف طلاء الأظافر', 'w.french': 'أظافر فرنسية بيضاء فوق لوحة تحمل اسم الصالون', 'w.lilies': 'أظافر بأطراف صفراء ونقوش زهور بين الزنابق البيضاء', 'w.bougain': 'أظافر حمراء ونقوش زهور بجانب الجهنمية', 'w.natural': 'أظافر بلون طبيعي بجانب زهور الجهنمية',
+        'find.h': 'الصالون في سار', 'find.addr': 'العنوان', 'find.addrV': 'مبنى 1946G، طريق 2730، مجمع 527، سار، البحرين', 'find.hrs': 'أوقات العمل', 'find.hrsV': 'من 10:00 صباحًا إلى 9:00 مساءً، والأحد عطلة', 'find.has': 'في المكان', 'find.hasV': 'ساونا وحمامات استحمام ومواقف سيارات ومدخل مناسب للكراسي المتحركة. الصالون للنساء فقط، ويستقبل الأطفال.', 'find.map': 'الموقع على الخريطة', 'find.wa': 'سؤال عبر واتساب',
+        'said.1': 'ريما، تقييم على Fresha', 'said.2': 'نورة أ.، تقييم على Fresha', 'wa.msg': 'السلام عليكم، لدي سؤال عن خدمات صالون تريز بيل.',
+        'bk.title': 'حجز موعد', 'bk.steps': 'خطوات الحجز', 'bk.s1': 'الخدمات', 'bk.s3': 'الموعد', 'bk.s4': 'بياناتكِ', 'bk.q1': 'ما الخدمات التي ترغبين فيها؟', 'bk.multi': 'يمكنكِ اختيار أكثر من خدمة للزيارة نفسها.', 'bk.add': '+ إضافة خدمة',
+        'bk.qday': 'في أي يوم؟', 'bk.qtime': 'في أي ساعة؟', 'bk.today': 'اليوم', 'bk.tomorrow': 'غدًا', 'bk.qname': 'الاسم', 'bk.phone': 'رقم الجوال', 'bk.note': 'ملاحظة للصالون (اختياري)', 'bk.notePh': 'مثلًا: أفضّل أن تكون لورنا مصففة شعري',
+        'bk.summary': 'ملخص الحجز', 'bk.edit': 'تعديل', 'bk.next': 'التالي', 'bk.back': 'السابق', 'bk.close': 'إغلاق', 'bk.finish': 'تم', 'bk.send': 'تأكيد الحجز',
+        'bk.demo': 'هذا نموذج تجريبي: يُحفظ الحجز على جهازكِ فقط، ولا يصل إلى الصالون قبل إطلاق الموقع رسميًا.', 'bk.sample': 'الأوقات المعروضة أمثلة ضمن ساعات العمل، إلى أن يُربط الموقع بجدول الصالون.',
+        'bk.err1': 'اختاري خدمة واحدة على الأقل للمتابعة.', 'bk.errDay': 'اختاري اليوم والساعة.', 'bk.errTime': 'اختاري الساعة.', 'bk.errName': 'اكتبي اسمكِ.', 'bk.errPhone': 'اكتبي رقم جوال بحرينيًا صحيحًا من 8 أرقام يبدأ بالرقم 3 أو 6.',
+        'bk.doneT': 'حُفظ حجزكِ', 'bk.mineT': 'حجوزاتكِ في تريز بيل', 'bk.keep': 'الإبقاء على الحجز', 'bk.ref': 'رقم الحجز', 'bk.cal': 'إضافة إلى التقويم', 'bk.change': 'تغيير الموعد', 'bk.cancel': 'إلغاء الحجز', 'bk.sure': 'اضغطي مرة أخرى لتأكيد الإلغاء', 'bk.gone': 'أُلغي الحجز'
+      },
+      en: {
+        'meta.title': 'Très Belle Ladies Salon & Spa, Saar | Prices and booking', 'meta.description': 'Nails, hair, Moroccan bath and massage in Saar, Bahrain. The full price list in dinars, and booking on the site.',
+        'a11y.skip': 'Skip to content', 'a11y.nav': 'Page sections', 'a11y.menu': 'Menu', 'concept.note': 'Concept preview · not the official site', 'concept.by': 'Designed by CLICK', 'concept.dismiss': 'Dismiss', 'foot.rights': 'All rights reserved',
+        'nav.visit': 'Services and prices', 'nav.works': 'Our work', 'nav.find': 'Address and hours', 'cta.book': 'Book a visit', 'mine.open': 'My bookings',
+        'hero.h': 'Nails, hair and a Moroccan bath in one visit to Saar', 'hero.p': 'Très Belle is a ladies’ salon and spa in Saar, open from 10 in the morning to 9 at night, every day except Sunday.', 'hero.link': 'See the prices', 'hero.alt': 'Red French nails with fine line art in front of the green wall that carries the salon’s name',
+        'visit.h': 'Put your visit together', 'visit.p': 'Choose anything on the list and the price and time add up as you go.', 'visit.empty': 'Nothing chosen yet. Start with any service on the list.', 'visit.total': 'Total', 'visit.time': 'Approximate time', 'visit.min': 'at least', 'visit.book': 'Book this visit', 'visit.from': 'from',
+        'works.h': 'Nails done at the salon', 'works.p': 'Photos from Très Belle’s Instagram.', 'works.ig': 'More on Instagram',
+        'w.shelf': 'Glittering grey nails in front of the polish shelves', 'w.french': 'White French nails over a plate with the salon’s name', 'w.lilies': 'Yellow-tipped nails with painted flowers among white lilies', 'w.bougain': 'Red nails with painted flowers beside bougainvillea', 'w.natural': 'Natural-toned nails beside bougainvillea',
+        'find.h': 'The salon in Saar', 'find.addr': 'Address', 'find.addrV': 'Building 1946G, Road 2730, Block 527, Saar, Bahrain', 'find.hrs': 'Opening hours', 'find.hrsV': '10:00 am to 9:00 pm, closed on Sunday', 'find.has': 'At the salon', 'find.hasV': 'Sauna, showers, parking and wheelchair access. Women only, and children are welcome.', 'find.map': 'Open in Maps', 'find.wa': 'Ask on WhatsApp',
+        'said.1': 'Reema, review on Fresha', 'said.2': 'Noora A, review on Fresha: “A lovely welcome and excellent service”', 'wa.msg': 'Hello, I have a question about the services at Très Belle.',
+        'bk.title': 'Book a visit', 'bk.steps': 'Booking steps', 'bk.s1': 'Services', 'bk.s3': 'Time', 'bk.s4': 'Details', 'bk.q1': 'What would you like done?', 'bk.multi': 'You can choose more than one for the same visit.', 'bk.add': '+ Add a service',
+        'bk.qday': 'Which day?', 'bk.qtime': 'What time?', 'bk.today': 'Today', 'bk.tomorrow': 'Tomorrow', 'bk.qname': 'Name for the booking', 'bk.phone': 'Mobile number', 'bk.note': 'A note for the salon (optional)', 'bk.notePh': 'For example: I would like Lorna to do my hair',
+        'bk.summary': 'Booking summary', 'bk.edit': 'Change', 'bk.next': 'Next', 'bk.back': 'Back', 'bk.close': 'Close', 'bk.finish': 'Done', 'bk.send': 'Confirm booking',
+        'bk.demo': 'This is a concept: the booking is saved on your device only and does not reach the salon until the site goes live.', 'bk.sample': 'These times are samples within opening hours, until the site is linked to the salon’s calendar.',
+        'bk.err1': 'Choose at least one service to continue.', 'bk.errDay': 'Choose a day and a time.', 'bk.errTime': 'Choose a time.', 'bk.errName': 'Enter your name.', 'bk.errPhone': 'Enter a valid 8-digit Bahraini mobile number starting with 3 or 6.',
+        'bk.doneT': 'Your booking is saved', 'bk.mineT': 'Your Très Belle bookings', 'bk.keep': 'Keep it', 'bk.ref': 'Booking number', 'bk.cal': 'Add to calendar', 'bk.change': 'Change the time', 'bk.cancel': 'Cancel booking', 'bk.sure': 'Tap again to cancel', 'bk.gone': 'Booking cancelled'
+      }
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LG = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
+    const T = (k) => I18N[LG()][k];
+
+    /* Services: [id, price in BHD, minutes (0 = not published), Arabic, English, 1 = price starts from]. Source: the salon's own list on Fresha, regular prices. */
+    const GROUPS = [
+      { id: 'nails', ar: 'الأظافر', en: 'Nails', s: [['mani', 6, 30, 'مانيكير كلاسيكي مع الطلاء', 'Classic manicure with polish'], ['pedi', 6, 0, 'باديكير كلاسيكي', 'Classic pedicure'], ['duo', 18, 60, 'مانيكير وباديكير ديلوكس مع عناية وتقشير', 'Deluxe manicure and pedicure with treatment and scrub'], ['royal', 20, 60, 'مانيكير وباديكير تريز بيل الملكي مع سبا القدمين', 'Très Belle Royal manicure and pedicure with foot spa'], ['matcha', 12, 30, 'باديكير الماتشا', 'Matcha pedicure'], ['foot', 12, 40, 'سبا القدمين', 'Foot spa'], ['crystal', 6, 10, 'سبا كريستال اللافندر', 'Lavender crystal spa'], ['dalkahf', 8, 20, 'دلكة سودانية لليدين والقدمين', 'Sudani dalka for hands and feet']] },
+      { id: 'bath', ar: 'الحمام المغربي', en: 'Moroccan bath', s: [['bclassic', 10, 30, 'حمام مغربي كلاسيكي', 'Classic Moroccan bath'], ['bdeluxe', 20, 45, 'حمام مغربي ديلوكس', 'Deluxe Moroccan bath'], ['bsidr', 25, 40, 'حمام مغربي بالسدر', 'Sidr Moroccan bath'], ['bcoffee', 30, 60, 'حمام مغربي بالقهوة', 'Coffee Moroccan bath'], ['bbride', 40, 75, 'حمام العروس', 'Bridal Moroccan bath'], ['bdalka', 20, 40, 'دلكة سودانية للجسم', 'Sudani dalka for the body']] },
+      { id: 'massage', ar: 'المساج', en: 'Massage', s: [['m30', 8, 30, 'مساج استرخائي، 30 دقيقة', 'Relaxation massage, 30 minutes'], ['m60', 15, 60, 'مساج استرخائي، ساعة', 'Relaxation massage, 1 hour'], ['msw', 20, 60, 'مساج سويدي', 'Swedish massage'], ['mback', 15, 30, 'مساج الظهر على الكرسي', 'Back massage on the chair'], ['mhead', 7, 10, 'مساج الرأس', 'Head massage'], ['mshould', 7, 10, 'مساج الكتفين', 'Shoulder massage'], ['mfeet', 7, 10, 'مساج القدمين', 'Foot massage']] },
+      { id: 'hair', ar: 'الشعر', en: 'Hair', s: [['blow', 5, 15, 'تجفيف وتصفيف الشعر', 'Blow dry', 1], ['vite', 8, 30, 'علاج فيتامين هـ للشعر', 'Vitamin E hair treatment', 1], ['scalp', 5, 0, 'علاج فروة الرأس', 'Scalp treatment', 1], ['root', 10, 0, 'صبغ الجذور', 'Root colour', 1], ['rootaf', 15, 0, 'صبغ الجذور دون أمونيا', 'Ammonia-free root colour', 1], ['colour', 25, 60, 'صبغ الشعر', 'Hair colour', 1], ['high', 45, 90, 'صبغ الشعر مع خصل ملوّنة', 'Hair colour with highlights', 1], ['prot', 30, 0, 'بروتين الشعر', 'Hair protein', 1], ['kera', 40, 0, 'كيراتين', 'Keratin', 1], ['orgk', 60, 120, 'كيراتين عضوي', 'Organic keratin', 1]] },
+      { id: 'face', ar: 'البشرة والحواجب', en: 'Skin and brows', s: [['fclassic', 15, 60, 'تنظيف البشرة الكلاسيكي', 'Classic facial'], ['fage', 20, 60, 'عناية البشرة المقاومة للتقدم في السن', 'Anti-aging facial'], ['fsig', 25, 60, 'عناية تريز بيل الخاصة بالبشرة', 'Très Belle Signature facial'], ['fback', 15, 60, 'تنظيف بشرة الظهر', 'Back facial'], ['brow', 3, 0, 'ترتيب الحواجب بالخيط', 'Eyebrow threading'], ['browc', 2, 0, 'صبغ الحواجب', 'Eyebrow colour'], ['browb', 3, 0, 'تشقير الحواجب', 'Eyebrow bleaching'], ['facet', 6, 0, 'إزالة شعر الوجه بالخيط', 'Full face threading']] },
+      { id: 'wax', ar: 'إزالة الشعر', en: 'Waxing', s: [['wfull', 24, 0, 'كامل الجسم', 'Full body'], ['wset', 10, 0, 'الذراعان والساقان والإبطان', 'Arms, legs and underarms'], ['warms', 4.8, 0, 'كامل الذراعين', 'Full arms'], ['whalfa', 3.2, 0, 'نصف الذراعين', 'Half arms'], ['wlegs', 6.4, 0, 'كامل الساقين', 'Full legs'], ['whalfl', 4, 0, 'نصف الساقين', 'Half legs'], ['wunder', 2.4, 0, 'الإبطان', 'Underarms'], ['wback', 7, 0, 'كامل الظهر', 'Full back'], ['wface', 7, 0, 'كامل الوجه', 'Full face']] },
+      { id: 'pack', ar: 'الباقات', en: 'Packages', s: [['pme', 21, 180, 'باقة «وقتي»، 5 خدمات', '“Me Time”, 5 services'], ['prelax', 20, 105, 'باقة الاسترخاء والنعومة', '“Relax & Smooth”'], ['pmoroc', 12, 0, 'حمام مغربي كلاسيكي مع باديكير ومانيكير وسبا الشعر', 'Classic Moroccan bath with pedicure, manicure and hair spa'], ['pmass', 13, 90, 'مساج 30 دقيقة مع مانيكير وباديكير', '30-minute massage with manicure and pedicure'], ['psalam', 15, 40, 'باقة حمام السلام', 'Alsalam hammam package'], ['pcry', 12, 0, 'مانيكير وباديكير مع سبا الكريستال', 'Manicure, pedicure and crystal spa']] }
+    ];
+    const SV = GROUPS.flatMap((g) => g.s.map(([id, p, m, ar, en, f]) => ({ g: g.id, id, p, m, f, n: { ar, en } })));
+    const sv = (id) => SV.find((s) => s.id === id);
+    const num = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(3));
+    const bhd = (n) => (LG() === 'ar' ? num(n) + ' د.ب' : 'BHD ' + num(n));
+    const priceOf = (s) => (s.f ? '<small>' + T('visit.from') + '</small> ' : '') + bhd(s.p);
+    const sumOf = (ids) => ids.reduce((t, id) => t + sv(id).p, 0);
+    const totalOf = (ids) => (ids.some((id) => sv(id).f) ? T('visit.from') + ' ' : '') + bhd(Math.round(sumOf(ids) * 1000) / 1000);
+    const minsOf = (ids) => ids.reduce((t, id) => t + sv(id).m, 0);
+    const span = (m) => { const h = Math.floor(m / 60), r = m % 60;
+      if (LG() === 'en') return [h ? h + ' h' : '', r ? r + ' min' : ''].filter(Boolean).join(' ');
+      return [h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : h > 10 ? h + ' ساعة' : h ? h + ' ساعات' : '', r ? r + (r <= 10 ? ' دقائق' : ' دقيقة') : ''].filter(Boolean).join(' و'); };
+    const timeOf = (ids) => { const m = minsOf(ids); return m ? T('visit.time') + (LG() === 'ar' ? ': ' : ': ') + (ids.some((id) => !sv(id).m) ? (LG() === 'ar' ? span(m) + ' ' + T('visit.min') : T('visit.min') + ' ' + span(m)) : span(m)) : ''; };
+    const VISIT = new Set();
+
+    /* ---------- YOUR VISIT ---------- */
+    (function () {
+      let tab = 'nails';
+      const tabs = document.getElementById('tabs'), panels = document.getElementById('panels'), slip = document.getElementById('slip'), bar = document.getElementById('barbtn'), order = () => (document.documentElement.dir === 'rtl' ? -1 : 1);
+      const show = (focus) => {
+        tabs.querySelectorAll('button').forEach((b) => { const on = b.dataset.t === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { const r = b.getBoundingClientRect(), w = tabs.getBoundingClientRect(); tabs.scrollLeft += r.left + r.width / 2 - w.left - w.width / 2; if (focus) b.focus({ preventScroll: true }); } });
+        panels.querySelectorAll('[role="tabpanel"]').forEach((p) => { p.hidden = p.id !== 'p-' + tab; });
+      };
+      const sync = () => {
+        const ids = [...VISIT], time = timeOf(ids);
+        panels.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', VISIT.has(b.dataset.s)));
+        slip.innerHTML = '<p class="sign" lang="en">très belle</p>' + (ids.length ? '<ul>' + ids.map((id) => '<li><span>' + sv(id).n[LG()] + '</span><span>' + priceOf(sv(id)) + '</span></li>').join('') + '</ul><p class="sum"><span>' + T('visit.total') + '</span><b>' + totalOf(ids) + '</b></p><p class="time">' + time + '</p>' : '<p class="hint">' + T('visit.empty') + '</p>') + '<button type="button" class="btn btn-primary" data-book>' + T(ids.length ? 'visit.book' : 'cta.book') + '</button>';
+        bar.textContent = ids.length ? T('visit.book') + ' · ' + bhd(Math.round(sumOf(ids) * 1000) / 1000) : T('cta.book');
+      };
+      const render = () => {
+        const l = LG();
+        tabs.innerHTML = GROUPS.map((g) => '<button type="button" class="tab" role="tab" id="t-' + g.id + '" aria-controls="p-' + g.id + '" data-t="' + g.id + '">' + g[l] + '</button>').join('');
+        panels.innerHTML = GROUPS.map((g) => '<div role="tabpanel" id="p-' + g.id + '" aria-labelledby="t-' + g.id + '">' + SV.filter((s) => s.g === g.id).map((s) => '<button type="button" class="svc" data-s="' + s.id + '" aria-pressed="false"><span class="petal" aria-hidden="true"></span><span class="txt"><b>' + s.n[l] + '</b>' + (s.m ? '<small>' + span(s.m) + '</small>' : '') + '</span><span class="price">' + priceOf(s) + '</span></button>').join('') + '</div>').join('');
+        show(); sync(); document.getElementById('wa').href = 'https://wa.me/97366741112?text=' + encodeURIComponent(T('wa.msg'));
+      };
+      tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; show(); } });
+      tabs.addEventListener('keydown', (e) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!s) return; const i = GROUPS.findIndex((g) => g.id === tab); tab = GROUPS[(i + s * order() + GROUPS.length) % GROUPS.length].id; e.preventDefault(); show(true); });
+      panels.addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const id = b.dataset.s; VISIT.has(id) ? VISIT.delete(id) : VISIT.add(id); sync(); });
+      document.addEventListener('visit', sync); document.addEventListener('langchange', render);
+    })();
+
+    const share = (ids) => { VISIT.clear(); ids.forEach((x) => VISIT.add(x)); document.dispatchEvent(new Event('visit')); };
+    const BK = {
+      key: 'tresbelle-booking', prefix: 'TB', name: 'Très Belle Ladies Salon & Spa', utc: 3, reach: 40,
+      phone: { re: /^[36]\d{7}$/, norm: (d) => d.replace(/^(00)?973(?=\d{8}$)/, ''), hint: '3xxxxxxx', test: '36001234' },
+      blank: () => ({ services: [] }), enter: (S) => { S.services = [...VISIT]; }, saved: () => share([]),
+      open: (d) => d.getDay() !== 0,
+      slots: (S) => [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].filter((h) => h * 60 + minsOf(S.services) <= 21 * 60 || h === 10), /* the visit has to finish by 9 pm */
+      minutes: (k) => minsOf(k.services) || 60, title: (k) => k.services.map((id) => sv(id).n[LG()]).join(LG() === 'ar' ? '، ' : ', '), place: () => T('find.addrV'),
+      steps: [
+        { id: 'svc', key: 'bk.s1', ok: (S) => S.services.length > 0, err: () => 'bk.err1',
+          html: (S, H) => '<fieldset aria-labelledby="bk-q">' + H.q('bk.q1') + '<p class="hint">' + T('bk.multi') + '</p>' + GROUPS.map((g) => '<div class="bk-group"><p class="bk-gh">' + g[LG()] + '</p><div class="opts">' + SV.filter((s) => s.g === g.id).map((s) => H.opt('bk-svc', s.id, S.services.includes(s.id), s.n[LG()] + ' <small>' + bhd(s.p) + '</small>', '', 'checkbox')).join('') + '</div></div>').join('') + '</fieldset>',
+          change: (t, S, box) => { S.services = [...box.querySelectorAll('input[name="bk-svc"]:checked')].map((i) => i.value); share(S.services); return false; },
+          sum: (k) => k.services.map((id) => '<span class="bk-line">' + sv(id).n[LG()] + ' <small>' + priceOf(sv(id)) + '</small></span>').join('') + '<span class="bk-line bk-total">' + T('visit.total') + ': ' + totalOf(k.services) + '</span>' },
+        { id: 'time', key: 'bk.s3' }, { id: 'you', key: 'bk.s4' }
+      ]
+    };
+
+    /* ---------- BOOKING: finishes here, on the site. At launch, store() posts to the business's own calendar. ---------- */
+    (function () {
+      const box = document.getElementById('booking'), $ = (s) => box.querySelector(s), STEPS = BK.steps, LAST = STEPS.length, AT = STEPS.findIndex((s) => s.id === 'time') + 1;
+      const panel = $('.bk-panel'), body = $('.bk-body'), nav = $('.bk-steps'), err = $('.bk-err'), back = $('[data-bk-back]'), next = $('[data-bk-next]'), final = $('[data-bk-final]'), done = $('[data-bk-done]');
+      nav.style.gridTemplateColumns = 'repeat(' + LAST + ', 1fr)';
+      const pad = (v) => String(v).padStart(2, '0');
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const fmt = (d, o) => new Intl.DateTimeFormat(LG() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', o).format(d);
+      const blank = () => Object.assign({ day: null, time: null, name: '', phone: '', note: '', ref: null }, BK.blank());
+      let S = blank(), step = 1, view = 'flow', opener = null, sure = null, month = null, mem = [], calUrls = [];
+      /* Upcoming bookings on this device, soonest first */
+      const load = () => { let l = mem; try { l = JSON.parse(localStorage.getItem(BK.key)) || []; } catch (e) {} const t = iso(new Date()); return [].concat(l).filter((b) => b && b.day >= t).sort((a, b) => (a.day + pad(a.time)).localeCompare(b.day + pad(b.time))); };
+      const store = (l) => { mem = l; try { l.length ? localStorage.setItem(BK.key, JSON.stringify(l)) : localStorage.removeItem(BK.key); } catch (e) {} mine(); };
+      const mine = () => document.querySelectorAll('[data-mybk]').forEach((b) => { b.hidden = !load().length; });
+
+      const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+      const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const slots = (day) => { const n = new Date(), all = BK.slots(S, fromIso(day)); return iso(n) === day ? all.filter((h) => h >= n.getHours() + 2) : all; };
+      const open = (d) => d >= plus(today(), BK.lead || 0) && d <= plus(today(), BK.reach || 60) && BK.open(d) && slots(iso(d)).length > 0;
+      const days = () => { const out = []; for (let i = 0; out.length < 14 && i < 40; i++) { const d = plus(today(), i); if (open(d)) out.push(d); } return out; };
+      const timeText = (v) => (((+v + 11) % 12) + 1) + ':00 ' + (LG() === 'ar' ? (+v < 12 ? 'ص' : 'م') : (+v < 12 ? 'am' : 'pm'));
+      const whenText = (k) => fmt(fromIso(k.day), { weekday: 'long', day: 'numeric', month: 'long' }) + (LG() === 'ar' ? '، ' : ', ') + timeText(k.time);
+      const digits = (s) => BK.phone.norm(s.replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/[^\d]/g, ''));
+      const phoneOk = () => BK.phone.re.test(digits(S.phone));
+      const okTime = () => !!S.day && !!S.time && open(fromIso(S.day)) && slots(S.day).includes(+S.time);
+      const ok = (n) => { const st = STEPS[n - 1]; return st.id === 'time' ? okTime() : st.id === 'you' ? S.name.trim().length > 1 && phoneOk() : st.ok(S); };
+      const reach = (n) => { for (let i = 1; i < n; i++) if (!ok(i)) return false; return true; };
+      const firstOpen = () => { for (let i = 1; i < LAST; i++) if (!ok(i)) return i; return LAST; };
+
+      const opt = (name, value, on, inner, cls, type, off) => '<label class="opt ' + (cls || '') + '"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '><span>' + inner + '</span></label>';
+      const q = (k, id) => '<p class="bk-q" id="' + (id || 'bk-q') + '" tabindex="-1">' + T(k) + '</p>';
+      const H = { opt, q, fmt };
+      const sum = (edit, k = S) => '<div class="bk-sum"><dl>' + STEPS.map((st, i) => [i + 1, T(st.key), st.id === 'time' ? whenText(k) : st.id === 'you' ? esc(k.name.trim()) + ' · <bdi dir="ltr">' + digits(k.phone) + '</bdi>' : st.sum(k)]).filter((r) => !edit || r[0] !== LAST).map(([n, t, v]) =>
+        '<div><dt>' + t + '</dt><dd>' + v + '</dd>' + (edit ? '<button type="button" class="bk-edit" data-bk-go="' + n + '" aria-label="' + esc(T('bk.edit') + ': ' + t) + '">' + T('bk.edit') + '</button>' : '') + '</div>').join('') + '</dl></div>';
+      const field = (id, k, input) => '<div class="bk-field"><label for="' + id + '">' + T(k) + '</label>' + input + '</div>';
+
+      const utc = (day, h) => { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, h - BK.utc)); };
+      const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, '');
+      function ics(k) {
+        const safe = (s) => s.replace(/([,;])/g, '\\$1');
+        const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + BK.name + '//Booking//EN', 'BEGIN:VEVENT', 'UID:' + k.ref + '@' + BK.key, 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(utc(k.day, +k.time)), 'DURATION:PT' + BK.minutes(k) + 'M', 'SUMMARY:' + safe(BK.name + ': ' + BK.title(k)), 'LOCATION:' + safe(BK.place(k)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); calUrls.push(u); return u;
+      }
+      const card = (k) => '<div class="bk-card"><p>' + T('bk.ref') + ': <bdi class="bk-ref" dir="ltr">' + k.ref + '</bdi></p>' + sum(false, k) + '<div class="bk-acts">' + (sure === k.ref
+        ? '<button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.sure') + '</button><button type="button" class="link" data-bk-keep>' + T('bk.keep') + '</button>'
+        : '<a class="link" download="' + BK.key + '.ics" href="' + ics(k) + '">' + T('bk.cal') + '</a><button type="button" class="link" data-bk-change="' + k.ref + '">' + T('bk.change') + '</button><button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.cancel') + '</button>') + '</div></div>';
+      const strip = () => { const t0 = iso(new Date()), t1 = iso(plus(today(), 1)); return '<div class="days">' + days().map((d) => { const v = iso(d); return opt('bk-day', v, S.day === v, '<small>' + (v === t0 ? T('bk.today') : v === t1 ? T('bk.tomorrow') : fmt(d, { weekday: LG() === 'ar' ? 'long' : 'short' })) + '</small><b>' + d.getDate() + '</b><small>' + fmt(d, { month: 'short' }) + '</small>', 'day'); }).join('') + '</div>'; };
+      const grid = () => {
+        const base = today(), m = month || (S.day ? fromIso(S.day) : plus(base, BK.lead || 0)), first = new Date(m.getFullYear(), m.getMonth(), 1), last = new Date(m.getFullYear(), m.getMonth() + 1, 0), end = plus(base, BK.reach);
+        const wk = [0, 1, 2, 3, 4, 5, 6].map((i) => '<small>' + fmt(new Date(2026, 1, 1 + i), { weekday: LG() === 'ar' ? 'long' : 'short' }) + '</small>').join('');
+        let cells = '<i></i>'.repeat(first.getDay()); for (let i = 1; i <= last.getDate(); i++) { const d = new Date(m.getFullYear(), m.getMonth(), i), v = iso(d); cells += opt('bk-day', v, S.day === v, '<b>' + i + '</b>', 'cell', 'radio', !open(d)); }
+        const arrow = (dir, off) => '<button type="button" class="bk-x" data-bk-month="' + dir + '"' + (off ? ' disabled' : '') + ' aria-label="' + T(dir < 0 ? 'bk.prevM' : 'bk.nextM') + '"><svg class="icon-forward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>';
+        return '<div class="cal"><div class="cal-top">' + arrow(-1, first <= base) + '<b>' + fmt(first, { month: 'long', year: 'numeric' }) + '</b>' + arrow(1, last >= end) + '</div><div class="cal-wk" aria-hidden="true">' + wk + '</div><div class="cal-grid">' + cells + '</div></div>';
+      };
+      function html() {
+        const st = STEPS[step - 1];
+        if (view === 'gone') return '<div class="bk-done">' + q('bk.gone') + '</div>';
+        if (view !== 'flow') return '<div class="bk-done">' + q(view === 'done' ? 'bk.doneT' : 'bk.mineT') + (view === 'done' ? [S] : load()).map(card).join('') + '<p class="hint bk-demo">' + T('bk.demo') + '</p></div>';
+        if (st.id === 'time') return '<fieldset aria-labelledby="bk-q">' + q('bk.qday') + (BK.calendar ? grid() : strip()) + '</fieldset><div id="bk-times"></div><p class="hint">' + T('bk.sample') + '</p>';
+        if (st.id !== 'you') return st.html(S, H);
+        return '<div class="bk-field"><label class="bk-q" id="bk-q" for="bk-name" tabindex="-1">' + T('bk.qname') + '</label><input id="bk-name" name="name" autocomplete="name" aria-describedby="bk-err" value="' + esc(S.name) + '"></div>' +
+          field('bk-phone', 'bk.phone', '<input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="bk-err" placeholder="' + BK.phone.hint + '" value="' + esc(S.phone) + '">') +
+          field('bk-note', 'bk.note', '<textarea id="bk-note" name="note" rows="2" placeholder="' + esc(T('bk.notePh')) + '">' + esc(S.note) + '</textarea>') +
+          '<p class="bk-gh">' + T('bk.summary') + '</p>' + sum(true) + '<p class="hint bk-demo">' + T('bk.demo') + '</p>';
+      }
+      function times() { const h = $('#bk-times'); if (h) h.innerHTML = !S.day ? '' : '<fieldset aria-labelledby="bk-qt">' + q('bk.qtime', 'bk-qt') + '<div class="opts">' + slots(S.day).map((x) => opt('bk-time', String(x), S.time === String(x), timeText(x))).join('') + '</div></fieldset>'; }
+      function steps() { nav.hidden = view !== 'flow'; nav.innerHTML = STEPS.map((st, i) => { const n = i + 1; return '<li><button type="button" class="bk-step' + (n !== step && ok(n) && reach(n) ? ' is-done' : '') + '" data-bk-go="' + n + '"' + (n === step ? ' aria-current="step"' : '') + (reach(n) ? '' : ' disabled') + '>' + T(st.key) + '</button></li>'; }).join(''); }
+      function render() {
+        calUrls.splice(0).forEach((u) => URL.revokeObjectURL(u)); steps(); body.innerHTML = html(); times();
+        const flow = view === 'flow'; back.hidden = !flow || step === 1; next.hidden = !flow || step === LAST; final.hidden = !flow || step !== LAST; done.hidden = flow;
+      }
+      const focusQ = () => { body.scrollTop = 0; $('#bk-q')?.focus({ preventScroll: true }); };
+      const go = (n) => { if (n < 1 || n > LAST || !reach(n)) return; if (S.day && !okTime() && n >= AT) { S.time = null; if (!open(fromIso(S.day))) S.day = null; if (n > AT) n = AT; } step = n; err.textContent = ''; render(); focusQ(); };
+      function show(from) { opener = from; err.textContent = ''; sure = null; box.hidden = false; document.body.style.overflow = 'hidden'; render(); focusQ(); }
+      function close() { box.hidden = true; document.body.style.overflow = ''; if (opener && opener.offsetParent !== null) opener.focus({ preventScroll: true }); else [...document.querySelectorAll('[data-menu-open], .tools [data-book]')].find((x) => x.offsetParent !== null)?.focus({ preventScroll: true }); }
+      const fresh = () => { const old = S; S = blank(); S.name = old.name; S.phone = old.phone; };
+
+      document.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-mybk]');
+        if (m) { view = 'mine'; show(m); return; }
+        const b = e.target.closest('[data-book]');
+        if (!b || box.contains(b)) return;
+        if (view !== 'flow' || S.ref) fresh();
+        view = 'flow'; BK.enter(S, b); step = firstOpen(); show(b);
+      });
+      box.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.name === 'bk-day') { S.day = t.value; if (S.time && !slots(S.day).includes(+S.time)) S.time = null; times(); $('#bk-times').scrollIntoView({ block: 'nearest' }); }
+        else if (t.name === 'bk-time') S.time = t.value;
+        else if (STEPS[step - 1].change && STEPS[step - 1].change(t, S, box)) { const top = body.scrollTop, id = t.name + t.value; render(); body.scrollTop = top; [...box.querySelectorAll('input, select')].find((x) => x.name + x.value === id)?.focus({ preventScroll: true }); }
+        err.textContent = ''; steps();
+      });
+      box.addEventListener('input', (e) => { const k = { 'bk-name': 'name', 'bk-phone': 'phone', 'bk-note': 'note' }[e.target.id]; if (k) { S[k] = e.target.value; err.textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+      const why = (n) => { const st = STEPS[n - 1]; return T(st.id === 'time' ? (S.day ? 'bk.errTime' : 'bk.errDay') : st.err(S)); };
+      box.addEventListener('click', (e) => {
+        const at = (s) => e.target.closest(s), g = at('[data-bk-go]');
+        if (g) { if (!g.disabled) go(+g.dataset.bkGo); return; }
+        if (at('[data-bk-close]')) return close();
+        if (at('[data-bk-back]')) return go(step - 1);
+        const mo = at('[data-bk-month]');
+        if (mo) { const m = month || (S.day ? fromIso(S.day) : plus(today(), BK.lead || 0)); month = new Date(m.getFullYear(), m.getMonth() + +mo.dataset.bkMonth, 1); render(); $('[data-bk-month="' + mo.dataset.bkMonth + '"]').focus(); return; }
+        const ch = at('[data-bk-change]'), cx = at('[data-bk-cancel]');
+        if (ch) { S = Object.assign(blank(), load().find((x) => x.ref === ch.dataset.bkChange) || S); if (!okTime()) S.day = S.time = null; view = 'flow'; return go(AT); }
+        if (at('[data-bk-keep]')) { sure = null; err.textContent = ''; return render(); }
+        if (cx) {
+          const ref = cx.dataset.bkCancel;
+          if (sure !== ref) { sure = ref; render(); $('[data-bk-cancel="' + ref + '"]').focus(); return; }
+          store(load().filter((x) => x.ref !== ref)); fresh(); sure = null; err.textContent = ''; view = view === 'mine' && load().length ? 'mine' : 'gone'; render(); focusQ(); return;
+        }
+        if (at('[data-bk-next]')) { if (!ok(step)) { err.textContent = why(step); return; } return go(step + 1); }
+        if (at('[data-bk-final]')) {
+          if (!reach(LAST)) { const n = firstOpen(); go(n); err.textContent = why(n); return; }
+          if (!ok(LAST)) { const noName = S.name.trim().length < 2; err.textContent = T(noName ? 'bk.errName' : 'bk.errPhone'); const bad = $(noName ? '#bk-name' : '#bk-phone'); bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+          S.ref = S.ref || BK.prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '7');
+          store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); BK.saved(); view = 'done'; sure = null; render(); focusQ();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') return close();
+        if (e.key !== 'Tab') return;
+        const f = [...panel.querySelectorAll('button, a[href], input, textarea, select')].filter((x) => !x.disabled && x.offsetParent !== null), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+      document.addEventListener('langchange', () => { if (!box.hidden) render(); });
+      mine();
+    })();
+
+    /* ---------- MENU AND PHONE BAR ---------- */
+    (function () {
+      const menu = document.getElementById('menu'), open = document.querySelector('[data-menu-open]');
+      const set = (on) => { menu.hidden = !on; open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) menu.querySelector('[data-menu-close]').focus(); };
+      open.addEventListener('click', () => set(true));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-menu-close], [data-book]')) { set(false); if (e.target.closest('[data-menu-close]')) open.focus(); } }, true);
+      document.addEventListener('keydown', (e) => {
+        if (menu.hidden) return;
+        if (e.key === 'Escape') { set(false); open.focus(); }
+        if (e.key === 'Tab') { const f = [...menu.querySelectorAll('button, a')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      const bar = document.querySelector('[data-phonebar]'), cta = document.querySelector('.hero .cta');
+      const sync = () => { const on = cta.getBoundingClientRect().bottom < 60; bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on && innerWidth < 900); };
+      addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    })();
+
+    /* ---------- ENGINE (keep) ---------- */
+    (function () {
+      const root = document.documentElement;
+      const LANGS = Object.keys(I18N);
+      const DEFAULT = root.dataset.defaultLang || LANGS[0];
+      const RTL = ['ar', 'fa', 'he', 'ur'];
+      const missing = new Set();
+
+      // Fail loudly during the build if a key exists in one language but not the other.
+      LANGS.forEach((a) => LANGS.forEach((b) => Object.keys(I18N[a]).forEach((k) => { if (!(k in I18N[b])) missing.add(b + ':' + k); })));
+      if (missing.size) console.error('[i18n] keys missing in one language:', [...missing]);
+
+      const t = (lang, key) => {
+        const v = I18N[lang] && I18N[lang][key];
+        if (v == null) { console.error('[i18n] missing', lang, key); return null; }
+        return v;
+      };
+      const pick = () => {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(q)) return q;
+        try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+        return DEFAULT;
+      };
+      const apply = (lang) => {
+        root.lang = lang;
+        root.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(lang, el.dataset.i18n); if (v != null) el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = t(lang, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+          el.dataset.i18nAttr.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map((s) => s && s.trim());
+            if (!attr || !key) return;
+            const v = t(lang, key);
+            if (v != null) el.setAttribute(attr, v);
+          });
+        });
+        // WhatsApp links carry a prefilled message in the visitor's language: <a data-wa="wa.key">
+        document.querySelectorAll('[data-wa]').forEach((a) => {
+          const msg = t(lang, a.dataset.wa);
+          a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+        });
+        // The switch always shows the OTHER language, written in that language.
+        const other = LANGS.find((l) => l !== lang) || lang;
+        document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+          b.textContent = other === 'ar' ? 'عربي' : 'English';
+          b.lang = other;
+          b.setAttribute('aria-label', other === 'ar' ? 'التحويل إلى العربية' : 'Switch to English');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang-toggle]');
+        if (b) apply(b.lang || (root.lang === 'ar' ? 'en' : 'ar'));
+      });
+      apply(pick());
+
+      /* In-page links scroll by script, so they work everywhere: on the live site, in file and data: previews and in embedded views.
+         Our own short glide (at most 0.7 s) instead of the browser's smooth scroll, which can wait or take 2 s on long pages.
+         It re-measures the target every frame (images loading above it cannot make it miss), stops if the visitor scrolls,
+         and a timer guarantees the landing even where animation frames are paused. Links in the phone menu jump at once. */
+      let glideFrame = 0, glideTimer = 0;
+      const glideTo = (getY, instant) => {
+        cancelAnimationFrame(glideFrame); clearTimeout(glideTimer);
+        const start = scrollY, dist = Math.abs(getY() - start);
+        if (instant || dist < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, getY()); return; }
+        const dur = Math.min(700, 280 + dist * 0.06), t0 = performance.now();
+        const stop = () => { cancelAnimationFrame(glideFrame); clearTimeout(glideTimer); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+        addEventListener('wheel', stop, { passive: true });
+        addEventListener('touchstart', stop, { passive: true });
+        const frame = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + (getY() - start) * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) glideFrame = requestAnimationFrame(frame); else stop();
+        };
+        glideFrame = requestAnimationFrame(frame);
+        glideTimer = setTimeout(() => { stop(); scrollTo(0, getY()); }, dur + 150);
+      };
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const head = document.querySelector('.site-header, header');
+        const targetY = () => {
+          const offset = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset));
+        };
+        glideTo(targetY, !!a.closest('#menu, [data-menu], [role="dialog"]'));
+        try { history.pushState(null, '', '#' + id); } catch (err) {}
+        if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+      const note = document.querySelector('[data-concept-banner]');
+      try { if (note && sessionStorage.getItem('conceptDismissed')) note.hidden = true; } catch (e) {}
+      document.querySelector('[data-concept-dismiss]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try { sessionStorage.setItem('conceptDismissed', '1'); } catch (e) {}
+      });
+
+      // Safe reveal: IntersectionObserver, plus a scroll check so nothing stays hidden after fast scrolls,
+      // anchor jumps, or elements added later by script (the sweep re-queries every time).
+      const show = (el) => el.classList.add('is-in');
+      const pending = () => document.querySelectorAll('.reveal:not(.is-in)');
+      if (!('IntersectionObserver' in window)) { pending().forEach(show); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      pending().forEach((el) => io.observe(el));
+      let ticking = false;
+      const sweep = () => { ticking = false; pending().forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      addEventListener('hashchange', sweep);
+      addEventListener('load', sweep);
+    })();
+  </script>
+</body>
+</html>
