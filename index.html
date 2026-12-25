@@ -212,6 +212,18 @@
       .works { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 14px; } .works figure, .works figure:first-child, .works figure:not(:first-child) { aspect-ratio: auto; } .works figure:first-child { grid-column: auto; grid-row: 1 / -1; }
       .find { grid-template-columns: 1fr 1fr; gap: 90px; } .foot { padding-block-end: 90px; }
     }
+    /* MOTION */
+#main { overflow-x: clip; }
+.mv-num { display: inline-block; direction: ltr; unicode-bidi: isolate; } .mv-num i { display: inline-block; font-style: normal; }
+.mv-fly { position: fixed; inset: 0 auto auto 0; z-index: 60; pointer-events: none; }
+.hero { isolation: isolate; } .hero .facets { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; } .gust { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; } .gust i, .mv-fly .pt { position: absolute; display: block; width: 18px; height: 18px; background: var(--petal); border-radius: 60% 0 60% 40%; box-shadow: inset -4px -4px 8px rgba(255,190,215,.45); }
+.slip .branch { display: block; width: 100%; height: auto; margin-block: 2px 6px; overflow: visible; } .branch .tw { fill: none; stroke: #9DB6A6; stroke-width: 2; stroke-linecap: round; } .branch .lf { fill: #6E9A80; } .branch .fw path { fill: #C92A6E; stroke: #F0A9C6; stroke-width: .8; } .branch .fw circle { fill: #FFF3D0; } .branch .fw { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .slip .sign { animation: sign 1.5s cubic-bezier(.5,0,.2,1); } .slip.kept .sign { animation: none; } @keyframes sign { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+  .works figure.mv img { clip-path: polygon(0 0, 50% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%, 0 50%); transition: clip-path 1.2s cubic-bezier(.65,0,.2,1) var(--d, 0ms), scale 1.4s var(--ease-out) var(--d, 0ms); } .js .works figure.mv:not(.go) img { clip-path: polygon(50% 44%, 56% 40%, 62% 46%, 60% 54%, 55% 60%, 47% 58%, 40% 55%, 43% 47%); scale: 1.2; }
+  [role="tabpanel"].turn .svc { animation: facet 480ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 40ms); } @keyframes facet { from { opacity: 0; transform: perspective(700px) rotateX(-55deg); } }
+}
+/* END MOTION */
   </style>
 </head>
 <body>
@@ -510,7 +522,7 @@
           if (!reach(LAST)) { const n = firstOpen(); go(n); err.textContent = why(n); return; }
           if (!ok(LAST)) { const noName = S.name.trim().length < 2; err.textContent = T(noName ? 'bk.errName' : 'bk.errPhone'); const bad = $(noName ? '#bk-name' : '#bk-phone'); bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
           S.ref = S.ref || BK.prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '7');
-          store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); BK.saved(); view = 'done'; sure = null; render(); focusQ();
+          const old = load().some((x) => x.ref === S.ref); store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); if (!old) BK.saved(); view = 'done'; sure = null; render(); focusQ();
         }
       });
       document.addEventListener('keydown', (e) => {
@@ -662,6 +674,67 @@
       addEventListener('hashchange', sweep);
       addEventListener('load', sweep);
     })();
+  </script>
+  <script id="motion">
+/* Shared motion helpers. With "reduce motion" on, everything simply stays in place. */
+const MV = (() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = [];
+  const check = () => { for (let i = wait.length - 1; i >= 0; i--) { const [el, fn, part] = wait[i]; if (!el.isConnected) { wait.splice(i, 1); continue; } const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight * part && r.bottom > -4000) { wait.splice(i, 1); fn(el); } } };
+  let due = false; const soon = () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; check(); }); } };
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('load', soon);
+  /* runs fn once, when the element comes into view */
+  const seen = (el, fn, part) => { if (el) { wait.push([el, fn, part || .9]); soon(); } };
+  /* runs a drawing loop only while its element is on screen */
+  const loop = (el, fn) => { let on = false, id = 0; const step = (t) => { fn(t); id = on ? requestAnimationFrame(step) : 0; }; const set = (v) => { on = v && !document.hidden; if (on && !id) id = requestAnimationFrame(step); }; let vis = false; new IntersectionObserver((e) => { vis = e[e.length - 1].isIntersecting; set(vis); }).observe(el); document.addEventListener('visibilitychange', () => set(vis)); };
+  const watch = (el, fn) => { if (el) new MutationObserver(fn).observe(el, { childList: true }); };
+  /* the digits of a price roll into place; letters are left alone so Arabic keeps its joins */
+  const roll = (el) => {
+    if (calm || !el || el.querySelector('.mv-num')) return; const keep = el.innerHTML, tw = document.createTreeWalker(el, 4), list = []; while (tw.nextNode()) list.push(tw.currentNode);
+    list.forEach((n) => { if (!/\d/.test(n.data)) return; const f = document.createDocumentFragment(); n.data.split(/(\d[\d.,:]*)/).forEach((p) => { if (!/^\d/.test(p)) { f.append(p); return; } const s = document.createElement('span'); s.className = 'mv-num'; [...p].forEach((c) => { const i = document.createElement('i'); i.textContent = c; s.append(i); }); f.append(s); }); n.replaceWith(f); });
+    const d = el.querySelectorAll('.mv-num i'); d.forEach((i, k) => i.animate([{ transform: 'translateY(.75em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: k * 55, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+    setTimeout(() => { if (el.isConnected && el.querySelector('.mv-num')) el.innerHTML = keep; }, 500 + d.length * 55);
+  };
+  const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 40 && r.top < innerHeight - 40; };
+  /* a small piece travels from what was tapped to where it is added up: the summary, or the button at the bottom of a phone */
+  const fly = (from, slip, html, size) => {
+    if (calm || !from) return; const bar = document.getElementById('barbtn'), to = inView(slip) ? slip : bar && inView(bar) ? bar : null; if (!to) return;
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), n = document.createElement('div'); n.className = 'mv-fly'; n.setAttribute('aria-hidden', 'true'); n.style.width = n.style.height = size + 'px'; n.innerHTML = html; document.body.append(n);
+    const x0 = a.left + a.width / 2 - size / 2, y0 = a.top + a.height / 2 - size / 2, x1 = b.left + b.width / 2 - size / 2, y1 = to === bar ? b.top + 6 : Math.min(b.bottom, innerHeight) - size - 10, up = Math.min(y0, y1) - 70;
+    n.animate([{ transform: `translate(${x0}px,${y0}px) scale(.6)`, opacity: 1 }, { transform: `translate(${(x0 + x1) / 2}px,${up}px) scale(1.25) rotate(140deg)`, opacity: 1, offset: .5, easing: 'ease-in' }, { transform: `translate(${x1}px,${y1}px) scale(.7) rotate(300deg)`, opacity: .9 }], { duration: 720, easing: 'ease-out' }).onfinish = () => { n.remove(); if (to === bar) bar.animate([{ scale: 1 }, { scale: 1.045 }, { scale: 1 }], { duration: 320 }); };
+  };
+  return { calm, seen, loop, watch, roll, fly, inView, rtl: () => document.documentElement.dir === 'rtl', el: (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; } };
+})();
+/* The green wall is put together facet by facet and catches the light, and every service you choose opens a bougainvillea on your card. */
+(function () {
+  const $ = (id) => document.getElementById(id), hero = document.querySelector('.hero'), slip = $('slip'), panels = $('panels'), PET = 'M0 0C-7-4-9-13 0-19 9-13 7-4 0 0Z';
+  /* the branch on the visit card */
+  const AT = Array.from({ length: 12 }, (_, i) => { const x = 22 + i * 23.4; return [x, 34 + Math.sin(x / 38) * 12 + (i % 2 ? 9 : -9)]; }); let shown = null, sum = '';
+  const branch = () => { if (slip.querySelector('.branch')) return; /* our own change, not a new card */
+    const ids = [...VISIT], n = Math.min(12, ids.length), twig = Array.from({ length: 30 }, (_, i) => { const x = 6 + i * 10; return (i ? 'L' : 'M') + x + ' ' + (34 + Math.sin(x / 38) * 12).toFixed(1); }).join('');
+    const s = MV.el('<svg class="branch" viewBox="0 0 300 68" aria-hidden="true"><path class="tw" d="' + twig + '"/>' + AT.map(([x, y], i) => '<ellipse class="lf" cx="' + (x + 9) + '" cy="' + (y + (i % 2 ? 4 : -4)).toFixed(1) + '" rx="6" ry="3" transform="rotate(' + (i % 2 ? 30 : -30) + ' ' + (x + 9) + ' ' + y.toFixed(1) + ')"/>').join('') + AT.slice(0, n).map(([x, y], i) => '<g transform="translate(' + x + ' ' + y.toFixed(1) + ') rotate(' + i * 47 % 60 + ') scale(.78)"><g class="fw">' + [0, 120, 240].map((a) => '<path transform="rotate(' + a + ')" d="' + PET + '"/>').join('') + '<circle r="2.4"/></g></g>').join('') + '</svg>');
+    if (MV.rtl()) s.style.transform = 'scaleX(-1)'; slip.querySelector('.sign').after(s);
+    if (!MV.calm && shown !== null) { const f = [...s.querySelectorAll('.fw')]; f.slice(Math.min(shown, f.length)).forEach((g, i) => g.animate([{ transform: 'scale(0) rotate(-140deg)' }, { transform: 'scale(1.3) rotate(10deg)', offset: .7 }, { transform: 'none' }], { duration: 800, delay: 420 + i * 90, easing: 'ease-out', fill: 'backwards' })); slip.classList.add('kept'); }
+    shown = n; const b = slip.querySelector('.sum b'); if (b && b.textContent !== sum) { sum = b.textContent; MV.roll(b); }
+  };
+  MV.watch(slip, branch); if (slip.children.length) branch(); if (MV.calm) return;
+  const gust = (n) => { const g = MV.el('<div class="gust" aria-hidden="true"></div>'); hero.append(g); const W = hero.clientWidth, H = hero.clientHeight; for (let i = 0; i < n; i++) { const p = document.createElement('i'), x = Math.random() * W, k = .6 + Math.random() * .8, s = Math.random() * 200 - 100; g.append(p); p.animate([{ transform: `translate(${x}px,-30px) rotate(0) scale(${k})` }, { transform: `translate(${x + s}px,${H * .35}px) rotate(200deg) scale(${k}, ${k * .4})` }, { transform: `translate(${x - s * .5}px,${H * .7}px) rotate(330deg) scale(${k})` }, { transform: `translate(${x + s}px,${H + 30}px) rotate(560deg) scale(${k}, ${k * .5})` }], { duration: 5200 + Math.random() * 3800, delay: Math.random() * 3600, easing: 'linear', fill: 'both' }); } setTimeout(() => g.remove(), 13000); };
+  setTimeout(() => gust(innerWidth < 900 ? 11 : 22), 1500);
+  panels.addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b && !VISIT.has(b.dataset.s)) MV.fly(b.querySelector('.petal'), slip, '<span class="pt" style="inset:0"></span>', 22); }, true);
+  $('tabs').addEventListener('click', (e) => { if (!e.target.closest('[data-t]')) return; const p = panels.querySelector('[role="tabpanel"]:not([hidden])'); [...p.children].forEach((x, i) => x.style.setProperty('--i', i)); p.classList.add('turn'); setTimeout(() => p.classList.remove('turn'), 1200); });
+  [...document.querySelectorAll('.works figure')].forEach((f, i) => { f.classList.add('mv'); f.style.setProperty('--d', (i % 2) * 140 + 'ms'); MV.seen(f, () => f.classList.add('go'), .86); });
+  /* the wall */
+  fetch('assets/img/facets.svg').then((r) => r.text()).then((t) => {
+    const F = [...t.matchAll(/d="M([\d.-]+) ([\d.-]+)L([\d.-]+) ([\d.-]+)L([\d.-]+) ([\d.-]+)Z" fill="(#\w{6})"/g)].map((m) => { const p = m.slice(1, 7).map(Number), a = Math.sin(p[0] * 12.9 + p[1] * 78.2 + p[4] * 3.7) * 6.283; return { p, c: m[7], x: (p[0] + p[2] + p[4]) / 3, y: (p[1] + p[3] + p[5]) / 3, a }; }); if (!F.length) return;
+    const c = MV.el('<canvas class="facets" aria-hidden="true"></canvas>'), g = c.getContext('2d'); let W, H, k, ox, oy, t0 = 0, mx = null, my = 0; hero.prepend(c);
+    const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight; c.width = W * d; c.height = H * d; k = Math.max(W / 1600, H / 1000); ox = (W - 1600 * k) / 2; oy = (H - 1000 * k) / 2; g.setTransform(d, 0, 0, d, 0, 0); };
+    size(); new ResizeObserver(size).observe(hero); hero.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true }); hero.addEventListener('pointerleave', () => { mx = null; });
+    let lx = 0, ly = 0, odd = false; MV.loop(hero, (t) => { if (!t0) t0 = t; const el = t - t0; odd = !odd; if (el > 2600 && odd) return; const tx = mx === null ? W * (.5 + .55 * Math.sin(t / 2300)) : mx, ty = mx === null ? H * (.45 + .4 * Math.cos(t / 3100)) : my; lx += (tx - lx) * .06; ly += (ty - ly) * .06;
+      g.fillStyle = '#12291F'; g.fillRect(0, 0, W, H); const rad = Math.max(W, H) * .55;
+      F.forEach((f) => { const cx = ox + f.x * k, cy = oy + f.y * k; if (cx < -90 || cx > W + 90 || cy < -90 || cy > H + 90) return; const q = Math.max(0, Math.min(1, (el - Math.hypot(cx - W / 2, cy - H * .75) * 1.5) / 750)); if (!q) return; const z = 1 - Math.pow(1 - q, 3), r = (1 - z) * 2.2, co = Math.cos(r) * z, si = Math.sin(r) * z, dy = (1 - z) * 60;
+        g.beginPath(); for (let i = 0; i < 6; i += 2) { const px = (f.p[i] - f.x) * k, py = (f.p[i + 1] - f.y) * k, X = cx + px * co - py * si, Y = cy + px * si + py * co + dy; i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.closePath(); g.fillStyle = f.c; g.fill();
+        const d = Math.hypot(cx - lx, cy - ly), near = Math.max(0, 1 - d / rad), s = Math.cos(f.a - Math.atan2(cy - ly, cx - lx)) * near; g.fillStyle = s > 0 ? 'rgba(190,232,206,' + s * .2 + ')' : 'rgba(6,20,13,' + -s * .42 + ')'; g.fill(); if (q >= 1) { g.strokeStyle = f.c; g.lineWidth = .6; g.stroke(); } }); });
+  }).catch(() => {});
+})();
   </script>
 </body>
 </html>
